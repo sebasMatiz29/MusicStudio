@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light" data-palette="blue">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MusicStudio es una experiencia web para explorar géneros musicales, artistas, canciones, comentarios y calificaciones de usuarios.">
+    <meta name="author" content="MusicStudio">
+    <meta name="robots" content="index, follow">
+    <title>MusicStudio | Galería musical interactiva</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-body-tertiary text-body">
+    <a class="skip-link position-absolute btn btn-warning fw-semibold" href="#contenido-principal">Saltar al contenido</a>
+
+    <header>
+        <nav class="navbar navbar-expand-lg bg-body border-bottom sticky-top shadow-sm" aria-label="Navegación principal">
+            <div class="container">
+                <a class="navbar-brand fw-bold text-brand" href="#inicio">MusicStudio</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMusic" aria-controls="navbarMusic" aria-expanded="false" aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarMusic">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                        <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#galeria">Galería</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#participa">Participa</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#tecnologia">Tecnología</a></li>
+                        <li class="nav-item dropdown">
+                            <button class="btn btn-outline-brand btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Paleta
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><button class="dropdown-item palette-option" type="button" data-palette-option="blue"><span class="palette-dot text-primary bg-primary me-2"></span>Azul</button></li>
+                                <li><button class="dropdown-item palette-option" type="button" data-palette-option="violet"><span class="palette-dot text-purple bg-dark me-2"></span>Violeta</button></li>
+                                <li><button class="dropdown-item palette-option" type="button" data-palette-option="emerald"><span class="palette-dot text-success bg-success me-2"></span>Esmeralda</button></li>
+                                <li><button class="dropdown-item palette-option" type="button" data-palette-option="amber"><span class="palette-dot text-warning bg-warning me-2"></span>Ámbar</button></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <button id="btn-tema" class="btn btn-outline-secondary btn-sm" type="button" aria-label="Cambiar a modo oscuro">
+                                <span aria-hidden="true">🌙</span>
+                                <span class="ms-1">Oscuro</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="contenido-principal">
+        <section class="hero-section d-flex align-items-center py-5" id="inicio">
+            <div class="container py-5">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-7">
+                        <p class="text-uppercase text-brand fw-bold small mb-3">Música, comunidad y descubrimiento</p>
+                        <h1 class="display-3 fw-bold lh-1 mb-4">Donde cada canción encuentra una opinión.</h1>
+                        <p class="lead mb-4">MusicStudio es una galería musical interactiva para explorar géneros, artistas representativos y canciones memorables, permitiendo que los usuarios comenten y califiquen sus canciones favoritas.</p>
+                        <div class="d-flex flex-column flex-sm-row gap-3">
+                            <a class="btn btn-brand btn-lg" href="#galeria">Explorar galería</a>
+                            <a class="btn btn-outline-brand btn-lg" href="#participa">Dejar una opinión</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="hero-card rounded-4 p-4 shadow-sm">
+                            <p class="fw-bold mb-2">Experiencia incluida</p>
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2">✓ Galería por géneros musicales</li>
+                                <li class="mb-2">✓ Calificación ponderada por canción</li>
+                                <li class="mb-2">✓ Comentarios dinámicos desde backend</li>
+                                <li>✓ Tema claro/oscuro y paletas persistentes</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-5 bg-body" id="galeria">
+            <div class="container py-4">
+                <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
+                    <div>
+                        <p class="text-uppercase text-brand fw-bold small mb-2">Galería</p>
+                        <h2 class="display-6 fw-bold mb-0">Géneros, artistas y canciones destacadas</h2>
+                    </div>
+                    <p class="mb-0 text-body-secondary">Las calificaciones se calculan con los comentarios registrados.</p>
+                </div>
+                <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4" id="songs-container" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section class="py-5" id="participa">
+            <div class="container py-4">
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-6">
+                        <p class="text-uppercase text-brand fw-bold small mb-2">Participa</p>
+                        <h2 class="display-6 fw-bold">Comparte tu lectura musical</h2>
+                        <p class="lead mb-0">Selecciona una canción desde la galería, agrega un comentario y califica de 1 a 10. La información se valida en el frontend y en el backend antes de guardarse.</p>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body p-4">
+                                <h3 class="h5">Reglas de participación</h3>
+                                <p class="mb-2">El comentario y la calificación son obligatorios.</p>
+                                <p class="mb-0">La calificación debe estar entre 1 y 10 para ser aceptada por el servidor.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-5 bg-body" id="tecnologia">
+            <div class="container py-4">
+                <p class="text-uppercase text-brand fw-bold small mb-2">Implementación</p>
+                <h2 class="display-6 fw-bold mb-4">Tecnologías y estructura</h2>
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+                    <article class="col">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body p-4">
+                                <h3 class="h5">Frontend</h3>
+                                <p class="mb-0">HTML semántico, Bootstrap mobile first y JavaScript modular.</p>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="col">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body p-4">
+                                <h3 class="h5">Backend</h3>
+                                <p class="mb-0">Node.js, Express y arquitectura por capas con rutas, controladores, servicios y repositorios.</p>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="col">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body p-4">
+                                <h3 class="h5">Datos</h3>
+                                <p class="mb-0">Canciones y comentarios almacenados en archivos JSON para una primera versión sin base de datos.</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-top py-4">
+        <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+            <p class="mb-0">&copy; 2026 MusicStudio. Proyecto académico de desarrollo web.</p>
+            <p class="mb-0">Frontend modular + API Express + datos JSON</p>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="commentsModal" tabindex="-1" aria-labelledby="commentsModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="commentsModalTitle">Comentarios</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body" id="commentsModalBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="reviewModal" tabindex="-1" aria-labelledby="reviewModalTitle" aria-hidden="true">
+        <div class="modal-dialog">
+            <form class="modal-content" id="review-form" novalidate>
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="reviewModalTitle">Agregar comentario</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="song-id" name="songId">
+                    <div class="mb-3">
+                        <label class="form-label" for="review-comment">Comentario</label>
+                        <textarea class="form-control" id="review-comment" name="comment" rows="4" required></textarea>
+                        <div class="invalid-feedback">Escribe un comentario.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="review-rating">Calificación (1 a 10)</label>
+                        <input class="form-control" id="review-rating" name="rating" type="number" min="1" max="10" step="1" required>
+                        <div class="invalid-feedback">Ingresa un número entre 1 y 10.</div>
+                    </div>
+                    <p class="alert d-none mb-0" id="review-status" role="status" aria-live="polite"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-brand">Enviar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

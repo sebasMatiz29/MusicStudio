@@ -1,0 +1,17 @@
+{
+  "name": "musicstudio",
+  "version": "1.0.0",
+  "description": "Proyecto final de desarrollo web: MusicStudio con frontend Bootstrap y backend Express.",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "serverless-http": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

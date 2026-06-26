@@ -1,0 +1,56 @@
+[
+  {
+    "id": "salsa-vivir-mi-vida",
+    "genre": "Salsa",
+    "artist": "Marc Anthony",
+    "song": "Vivir mi vida",
+    "year": 2013,
+    "image": "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=80",
+    "description": "Una canción enérgica que representa celebración, ritmo latino y conexión con el público."
+  },
+  {
+    "id": "rock-bohemian-rhapsody",
+    "genre": "Rock",
+    "artist": "Queen",
+    "song": "Bohemian Rhapsody",
+    "year": 1975,
+    "image": "https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?auto=format&fit=crop&w=900&q=80",
+    "description": "Un clásico del rock que combina secciones operáticas, intensidad y una estructura poco convencional."
+  },
+  {
+    "id": "pop-blinding-lights",
+    "genre": "Pop",
+    "artist": "The Weeknd",
+    "song": "Blinding Lights",
+    "year": 2019,
+    "image": "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=80",
+    "description": "Una producción moderna con estética ochentera, sintetizadores y fuerte impacto comercial."
+  },
+  {
+    "id": "jazz-take-five",
+    "genre": "Jazz",
+    "artist": "Dave Brubeck Quartet",
+    "song": "Take Five",
+    "year": 1959,
+    "image": "https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?auto=format&fit=crop&w=900&q=80",
+    "description": "Una pieza emblemática del jazz por su métrica particular y su elegancia instrumental."
+  },
+  {
+    "id": "hiphop-lose-yourself",
+    "genre": "Hip hop",
+    "artist": "Eminem",
+    "song": "Lose Yourself",
+    "year": 2002,
+    "image": "https://images.unsplash.com/photo-1547355253-ff0740f6e8c1?auto=format&fit=crop&w=900&q=80",
+    "description": "Una canción intensa centrada en disciplina, oportunidad y determinación personal."
+  },
+  {
+    "id": "electronica-strobe",
+    "genre": "Electrónica",
+    "artist": "deadmau5",
+    "song": "Strobe",
+    "year": 2009,
+    "image": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80",
+    "description": "Una obra progresiva de música electrónica con evolución lenta y atmósfera envolvente."
+  }
+]

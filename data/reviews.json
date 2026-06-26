@@ -1,0 +1,26 @@
+[
+  {
+    "songId": "salsa-vivir-mi-vida",
+    "comment": "Tiene una energía increíble y siempre mejora el ambiente.",
+    "rating": 9,
+    "createdAt": "2026-06-01T10:00:00.000Z"
+  },
+  {
+    "songId": "rock-bohemian-rhapsody",
+    "comment": "Una composición muy completa, con cambios que la hacen única.",
+    "rating": 10,
+    "createdAt": "2026-06-02T15:30:00.000Z"
+  },
+  {
+    "songId": "pop-blinding-lights",
+    "comment": "Buen ritmo y excelente producción para escuchar en cualquier momento.",
+    "rating": 8,
+    "createdAt": "2026-06-03T18:20:00.000Z"
+  },
+  {
+    "songId": "salsa-vivir-mi-vida",
+    "comment": "mymmm",
+    "rating": 10,
+    "createdAt": "2026-06-26T05:46:47.245Z"
+  }
+]

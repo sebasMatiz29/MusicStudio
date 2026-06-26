@@ -1,0 +1,106 @@
+:root {
+    --music-primary: #0d6efd;
+    --music-accent: #20c997;
+    --music-soft: rgba(13, 110, 253, 0.1);
+}
+
+[data-palette="violet"] {
+    --music-primary: #6f42c1;
+    --music-accent: #d63384;
+    --music-soft: rgba(111, 66, 193, 0.12);
+}
+
+[data-palette="emerald"] {
+    --music-primary: #0f766e;
+    --music-accent: #84cc16;
+    --music-soft: rgba(15, 118, 110, 0.12);
+}
+
+[data-palette="amber"] {
+    --music-primary: #b45309;
+    --music-accent: #eab308;
+    --music-soft: rgba(180, 83, 9, 0.12);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+}
+
+.text-brand {
+    color: var(--music-primary);
+}
+
+.bg-brand-soft {
+    background: var(--music-soft);
+}
+
+.btn-brand {
+    --bs-btn-bg: var(--music-primary);
+    --bs-btn-border-color: var(--music-primary);
+    --bs-btn-hover-bg: var(--music-accent);
+    --bs-btn-hover-border-color: var(--music-accent);
+    --bs-btn-color: #fff;
+    --bs-btn-hover-color: #111827;
+}
+
+.btn-outline-brand {
+    --bs-btn-color: var(--music-primary);
+    --bs-btn-border-color: var(--music-primary);
+    --bs-btn-hover-bg: var(--music-primary);
+    --bs-btn-hover-border-color: var(--music-primary);
+    --bs-btn-hover-color: #fff;
+}
+
+.hero-section {
+    min-height: 88vh;
+}
+
+.hero-card {
+    border: 1px solid rgba(125, 125, 125, 0.15);
+    background: linear-gradient(135deg, var(--music-soft), rgba(255, 255, 255, 0.08));
+}
+
+.song-cover {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.interactive-card {
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.interactive-card:hover,
+.interactive-card:focus-within {
+    transform: translateY(-4px);
+    box-shadow: 0 1rem 2rem rgba(15, 23, 42, 0.16) !important;
+    border-color: var(--music-primary) !important;
+}
+
+.skip-link {
+    left: 1rem;
+    top: 1rem;
+    z-index: 1100;
+    transform: translateY(-150%);
+    transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+.rating-pill {
+    background: var(--music-soft);
+    color: var(--music-primary);
+}
+
+.palette-dot {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+}
